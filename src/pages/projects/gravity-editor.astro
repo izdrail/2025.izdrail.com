@@ -1,0 +1,84 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const screenshots = [
+  {
+    title: "PHP constructor completion",
+    description: "Project classes appear while typing a constructor parameter type.",
+    image: "/projects/gravity-editor/php-constructor-completion.webp",
+    alt: "Gravity Editor suggesting InvoiceDispatchService in a PHP constructor parameter",
+    width: 1264, height: 697,
+  },
+  {
+    title: "Automatic PHP imports",
+    description: "Accepting the class completion inserts the matching use declaration.",
+    image: "/projects/gravity-editor/php-auto-import.webp",
+    alt: "Gravity Editor after accepting InvoiceDispatchService with its use declaration added",
+    width: 1264, height: 697,
+  },
+  {
+    title: "Streaming chat beside your code",
+    description: "The chat panel displays streamed text and code alongside the source file. This example uses a simulated chat endpoint.",
+    image: "/projects/gravity-editor/ai-chat-streaming.webp",
+    alt: "Gravity Editor PHP file with terminal and a synthetic streaming chat response",
+    width: 1264, height: 788,
+  },
+  {
+    title: "Editor diagnostics settings",
+    description: "Choose the editor log level and open its logs from Settings. This is diagnostics UI, not a live Xdebug session or evidence that a GPU freeze is fixed.",
+    image: "/projects/gravity-editor/debug-settings.webp",
+    alt: "Gravity Editor Debug settings showing the editor log level set to trace",
+    width: 1264, height: 788,
+  },
+];
+---
+
+<Layout title="Gravity Editor | Native Rust code editor" description="Gravity Editor development preview: a native Rust editor with PHP and Laravel tools, project-aware completion, automatic imports and AI chat.">
+  <Nav />
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-6 py-16 text-[var(--white)]">
+    <a href="/#projects" class="text-[var(--sec)]">Back to projects</a>
+    <p class="mt-10 mb-3 text-sm text-[var(--sec)]">NATIVE RUST CODE EDITOR · DEVELOPMENT PREVIEW</p>
+    <h1 class="text-4xl md:text-5xl font-semibold mb-6">Gravity Editor</h1>
+    <p class="text-lg leading-relaxed max-w-3xl text-[var(--white-icon)]">A native code editor based on Lapce, with PHP and Laravel tools, project-aware completion and imports, and AI chat beside your code.</p>
+
+    <aside class="my-8 p-5 border border-[var(--sec)]/40 rounded-xl bg-[var(--card)]">
+      <h2 class="font-semibold mb-2">PREVIEW: real editor, synthetic projects</h2>
+      <p class="text-sm leading-relaxed text-[var(--white-icon)]">These screenshots show the running Linux development build at commit 203a9df during GUI acceptance testing. They use synthetic PHP projects and a simulated chat endpoint, not private user code or a live model reply. Only empty desktop margins were cropped; the application UI is unchanged.</p>
+    </aside>
+
+    <div class="flex flex-wrap gap-4 my-8">
+      <a href="https://github.com/izdrail/editor.izdrail.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[var(--sec)] text-white">View source on GitHub</a>
+      <a href="https://github.com/izdrail/editor.izdrail.com/actions/runs/46274050702" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-[var(--white-icon-tr)]">Screenshot acceptance run</a>
+    </div>
+
+    <section class="my-12 max-w-3xl">
+      <h2 class="text-2xl font-semibold mb-4">Built for code and project context</h2>
+      <ul class="list-disc pl-6 space-y-3 leading-relaxed text-[var(--white-icon)]">
+        <li>Native Rust interface with Floem and wgpu rendering, based on the open-source Lapce editor.</li>
+        <li>PHP project class completion, constructor type suggestions and automatic use declarations.</li>
+        <li>PHP and Laravel tools, snippets, syntax highlighting and a configurable language-server client.</li>
+        <li>Integrated terminal, Git and search panels, optional modal editing and familiar keymap presets.</li>
+        <li>AI chat against an OpenAI-compatible endpoint, with project-read approval and reviewed edits.</li>
+        <li>Editor diagnostics, configurable logging and a visible code-wrapping toggle.</li>
+      </ul>
+    </section>
+
+    <section aria-label="Gravity Editor screenshots" class="space-y-14 my-14">
+      {screenshots.map((shot) => (
+        <figure>
+          <h2 class="text-2xl font-semibold mb-3">{shot.title}</h2>
+          <p class="mb-5 text-[var(--white-icon)] leading-relaxed">{shot.description}</p>
+          <img src={shot.image} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" class="w-full h-auto rounded-xl border border-[var(--white-icon-tr)]" />
+        </figure>
+      ))}
+    </section>
+
+    <section class="my-12 max-w-3xl">
+      <h2 class="text-2xl font-semibold mb-4">Development status</h2>
+      <p class="leading-relaxed text-[var(--white-icon)]">This page is a development preview, not a new binary release. The screenshots demonstrate the shown UI with test fixtures. They do not establish real-hardware freeze resolution or an end-to-end PHP/Xdebug handshake. The source repository contains the user guide, setup instructions and current limitations.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

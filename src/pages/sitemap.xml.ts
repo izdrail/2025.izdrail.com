@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
     { loc: "/", priority: "1.0" },
     { loc: "/blog", priority: "0.7" },
     { loc: "/projects/energy-tracker/", priority: "0.7" },
+    { loc: "/projects/gravity-editor/", priority: "0.7" },
     { loc: "/chat", priority: "0.6" },
     { loc: "/privacy", priority: "0.2" },
     { loc: "/terms", priority: "0.2" },

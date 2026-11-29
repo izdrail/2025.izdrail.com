@@ -118,7 +118,7 @@ test("Escape closes the language detail card", () => {
 test("Gravity Editor has one real development screenshot and the correct source link", () => {
   const src = read("src/components/projects.astro");
   assert.equal((src.match(/title: "Gravity Editor"/g) || []).length, 1);
-  assert.match(src, /https:\/\/github\.com\/izdrail\/editor\.izdrail\.com/);
+  assert.match(src, /link: "\/projects\/gravity-editor\/"/);
   assert.match(src, /synthetic PHP project/);
   assert.match(src, /imageAlt/);
   assert.match(src, /object-contain/);
@@ -136,4 +136,17 @@ test("Energy Tracker preview has public detail route and no private source or br
   assert.match(detail, /Real-hardware accuracy has not yet been validated/);
   assert.doesNotMatch(cards + detail, /github\.com\/izdrail\/energy\.izdrail\.com|https?:\/\/energy\.izdrail\.com/);
   assert.ok(existsSync(new URL("../public/project-energy-tracker-preview.webp", import.meta.url)));
+});
+
+
+test("Gravity Editor detail page has four real previews and the public source link", () => {
+  const src = read("src/pages/projects/gravity-editor.astro");
+  assert.match(src, /PREVIEW: real editor, synthetic projects/);
+  assert.match(src, /simulated chat endpoint/);
+  assert.match(src, /https:\/\/github\.com\/izdrail\/editor\.izdrail\.com/);
+  assert.match(src, /not a new binary release/);
+  for (const name of ["php-constructor-completion", "php-auto-import", "ai-chat-streaming", "debug-settings"]) {
+    assert.ok(src.includes(name + ".webp"));
+    assert.ok(existsSync(new URL(`../public/projects/gravity-editor/${name}.webp`, import.meta.url)));
+  }
 });

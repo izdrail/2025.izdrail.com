@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+---
+
+<Layout title="Energy Tracker | Linux CPU and GPU energy tracking" description="A preview of Energy Tracker, a Linux desktop app for CPU and NVIDIA GPU energy use, tariff-based costs and session history.">
+  <Nav />
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-6 py-16 text-[var(--white)]">
+    <a href="/#projects" class="text-[var(--sec)]">Back to projects</a>
+    <p class="mt-10 mb-3 text-sm text-[var(--sec)]">LINUX DESKTOP APP · DEVELOPMENT PREVIEW</p>
+    <h1 class="text-4xl md:text-5xl font-semibold mb-6">Energy Tracker</h1>
+    <p class="text-lg leading-relaxed max-w-3xl text-[var(--white-icon)]">See how much energy your CPU and NVIDIA GPU use, estimate their cost at your chosen tariff, and explore usage by session, hour and day.</p>
+
+    <aside class="my-8 p-5 border border-[var(--sec)]/40 rounded-xl bg-[var(--card)]">
+      <h2 class="font-semibold mb-2">PREVIEW: simulated sensors, not hardware readings</h2>
+      <p class="text-sm leading-relaxed text-[var(--white-icon)]">The screenshot below is the actual Fyne interface rendered by the GUI acceptance test with synthetic samples and session history. It contains no personal usage data. The numbers and tariff are examples, not a current price quote. Real-hardware accuracy has not yet been validated.</p>
+    </aside>
+
+    <figure class="my-10">
+      <img src="/project-energy-tracker-preview.webp" width="980" height="508" alt="Energy Tracker dashboard preview with simulated CPU and GPU energy, cost, power and sensor status" class="w-full h-auto rounded-xl border border-[var(--white-icon-tr)]" />
+      <figcaption class="mt-3 text-sm text-[var(--white-icon)]">Dashboard preview with simulated sensors. Only unused space below the status panel has been cropped.</figcaption>
+    </figure>
+
+    <section class="my-12 max-w-3xl">
+      <h2 class="text-2xl font-semibold mb-4">What it tracks</h2>
+      <ul class="list-disc pl-6 space-y-3 leading-relaxed text-[var(--white-icon)]">
+        <li>CPU package energy from Linux RAPL counters and NVIDIA GPU power integrated over time.</li>
+        <li>Per-session, hourly, daily and lifetime usage, stored locally in SQLite.</li>
+        <li>Energy costs calculated from a configured tariff. Standing charges remain separate.</li>
+        <li>A background service that keeps tracking when the desktop window is closed.</li>
+      </ul>
+    </section>
+
+    <section class="my-12 max-w-3xl">
+      <h2 class="text-2xl font-semibold mb-4">Current limits</h2>
+      <p class="leading-relaxed text-[var(--white-icon)]">This is CPU and GPU tracking, not a whole-home or whole-machine meter. Display, drives and power-supply losses are outside its scope. AMD and Intel GPUs are not supported yet. Sensor access depends on the Linux system and its permissions. Hardware accuracy, system tray behavior and desktop autostart still need on-device validation.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

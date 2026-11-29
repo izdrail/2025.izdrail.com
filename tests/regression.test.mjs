@@ -126,3 +126,14 @@ test("Gravity Editor has one real development screenshot and the correct source 
   assert.equal(image.toString("ascii", 0, 4), "RIFF");
   assert.equal(image.toString("ascii", 8, 12), "WEBP");
 });
+
+
+test("Energy Tracker preview has public detail route and no private source or broken-domain CTA", () => {
+  const cards = read("src/components/projects.astro");
+  const detail = read("src/pages/projects/energy-tracker.astro");
+  assert.match(cards, /link: "\/projects\/energy-tracker\/"/);
+  assert.match(detail, /PREVIEW: simulated sensors, not hardware readings/);
+  assert.match(detail, /Real-hardware accuracy has not yet been validated/);
+  assert.doesNotMatch(cards + detail, /github\.com\/izdrail\/energy\.izdrail\.com|https?:\/\/energy\.izdrail\.com/);
+  assert.ok(existsSync(new URL("../public/project-energy-tracker-preview.webp", import.meta.url)));
+});

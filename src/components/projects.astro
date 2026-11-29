@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 interface Project {
   title: string;
   image?: ImageMetadata | string;
+  imageAlt?: string;
   link: string;
   preview?: string;
   status?: string;
@@ -14,11 +15,12 @@ interface Project {
 const projects: Project[] = [
   {
     title: "Gravity Editor",
-    image: "/project-gravity-editor.webp",
+    image: "/project-gravity-editor-preview.webp",
+    imageAlt: "Gravity Editor development preview: PHP constructor class completion in a synthetic project",
     link: "https://github.com/izdrail/editor.izdrail.com",
-    status: "Code Editor",
+    status: "Rust code editor · Development preview",
     description:
-      "My side project where I am spending my tokens: a native code editor written in Rust (a Lapce derivative) with AI chat and reviewed edits built in.",
+      "My native Rust code editor, based on Lapce, with PHP and Laravel tools, project-aware constructor completion and auto-imports, AI chat, and configurable diagnostics. The screenshot shows the running Linux development build with a synthetic PHP project.",
   },
 ];
 ---
@@ -49,8 +51,8 @@ const projects: Project[] = [
                 ) : typeof project.image === "string" ? (
                   <img
                     src={project.image}
-                    alt={project.title}
-                    class="w-full h-52 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    alt={project.imageAlt ?? project.title}
+                    class="w-full h-52 md:h-full object-contain bg-[#20242b]"
                     loading="lazy"
                   />
                 ) : (
@@ -59,8 +61,8 @@ const projects: Project[] = [
                     height={600}
                     inferSize={false}
                     src={project.image}
-                    alt={project.title}
-                    class="w-full h-52 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    alt={project.imageAlt ?? project.title}
+                    class="w-full h-52 md:h-full object-contain bg-[#20242b]"
                   />
                 )}
               </a>

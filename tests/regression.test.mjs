@@ -113,3 +113,16 @@ test("Escape closes the language detail card", () => {
   const src = read("src/React/LanguageUniverse.tsx");
   assert.match(src, /e\.key === "Escape"\) setSelected\(null\)/);
 });
+
+
+test("Gravity Editor has one real development screenshot and the correct source link", () => {
+  const src = read("src/components/projects.astro");
+  assert.equal((src.match(/title: "Gravity Editor"/g) || []).length, 1);
+  assert.match(src, /https:\/\/github\.com\/izdrail\/editor\.izdrail\.com/);
+  assert.match(src, /synthetic PHP project/);
+  assert.match(src, /imageAlt/);
+  assert.match(src, /object-contain/);
+  const image = readFileSync(new URL("../public/project-gravity-editor-preview.webp", import.meta.url));
+  assert.equal(image.toString("ascii", 0, 4), "RIFF");
+  assert.equal(image.toString("ascii", 8, 12), "WEBP");
+});

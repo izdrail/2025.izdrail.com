@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
   ];
 
   const postRoutes = posts.map((post) => ({
-    loc: `/blog/${post.slug}`,
+    loc: `/blog/${post.slug}/`,
     lastmod: post.data.pubDate.toISOString().slice(0, 10),
     priority: "0.6",
   }));

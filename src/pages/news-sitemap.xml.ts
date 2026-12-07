@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
   const urls = posts
     .map(
       (post) => `  <url>
-    <loc>${SITE}/blog/${post.slug}</loc>
+    <loc>${SITE}/blog/${post.slug}/</loc>
     <news:news>
       <news:publication>
         <news:name>${escapeXml(PUBLICATION_NAME)}</news:name>

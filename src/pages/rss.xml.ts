@@ -23,8 +23,8 @@ export const GET: APIRoute = async () => {
     .map(
       (post) => `    <item>
       <title>${escapeXml(post.data.title)}</title>
-      <link>${SITE}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${SITE}/blog/${post.slug}</guid>
+      <link>${SITE}/blog/${post.slug}/</link>
+      <guid isPermaLink="true">${SITE}/blog/${post.slug}/</guid>
       <description>${escapeXml(post.data.description)}</description>
       <pubDate>${post.data.pubDate.toUTCString()}</pubDate>
     </item>`,

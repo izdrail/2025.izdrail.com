@@ -115,6 +115,16 @@ test("Escape closes the language detail card", () => {
 });
 
 
+test("izdrail About section contains Stefan's supplied copy verbatim", () => {
+  const about = read("src/components/about.astro");
+  assert.match(about, /id="about"/);
+  assert.match(
+    about,
+    /I am super passionate about my work and I seek to make creative and innovative software solutions that are easy to maintain, amazingly user friendly, accurately meet requirements and perform at their best efficiency\. And to do all this while maintaining healthy work relationships with my team and my other colleagues\./,
+  );
+});
+
+
 test("Gravity Editor has one real development screenshot and the correct source link", () => {
   const src = read("src/components/projects.astro");
   assert.equal((src.match(/title: "Gravity Editor"/g) || []).length, 1);

@@ -1,4 +1,8 @@
 ---
+import { ArrowRight, CodeXml, Menu } from "lucide-react";
+
+const { portfolio = false } = Astro.props;
+
 interface NavItem {
   label: string;
   href: string;
@@ -31,94 +35,149 @@ const navItems: NavItem[] = [
 ];
 
 const isActive = (href: string) =>
-  href === "/" ? path === "/" : href.startsWith("/#") ? false : path.startsWith(href);
+  href === "/"
+    ? path === "/"
+    : href.startsWith("/#")
+      ? false
+      : path.startsWith(href);
 ---
 
-<!-- Desktop top bar -->
-<header
-  class="hidden md:block fixed top-0 left-0 right-0 z-[100] border-b border-[#ffffff0d] bg-[#050816cc] backdrop-blur-xl"
->
-  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2 text-[var(--white)]">
-      <span
-        class="w-8 h-8 flex items-center justify-center rounded-lg border border-[var(--white-icon-tr)] bg-[var(--card)] text-[var(--sec)] font-semibold text-sm"
-        >&lt;/&gt;</span
-      >
-      <span class="font-medium">Software Developer</span>
-    </a>
-    <nav>
-      <ul class="flex items-center gap-8">
-        {
-          navItems.map((item) => (
-            <li>
+{
+  portfolio ? (
+    <header class="portfolio-header">
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="Software Developer home">
+          <>
+            <CodeXml aria-hidden="true" />
+            <strong>Software Developer</strong>
+          </>
+        </a>
+        <nav aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a class="btn small headcta" href="#contact">
+          Let's talk <ArrowRight aria-hidden="true" />
+        </a>
+        <details class="navmenu">
+          <summary aria-label="Main menu">
+            <Menu aria-hidden="true" />
+          </summary>
+          <nav aria-label="Mobile navigation">
+            {navItems.map((item) => (
               <a
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                class:list={[
-                  "text-sm transition-colors pb-1",
-                  isActive(item.href)
-                    ? "text-[var(--white)] border-b-2 border-[var(--sec)]"
-                    : "text-[var(--white-icon)] hover:text-[var(--white)]",
-                ]}
               >
                 {item.label}
               </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <a
-      href="/#contact"
-      class="text-sm font-medium text-white px-4 py-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a476ff] hover:opacity-90 transition-opacity shadow-lg shadow-[#7c3aed33]"
-    >
-      Let's talk
-    </a>
-  </div>
-</header>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+  ) : (
+    <>
+      <header class="hidden md:block fixed top-0 left-0 right-0 z-[100] border-b border-[#ffffff0d] bg-[#050816cc] backdrop-blur-xl">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+          <a href="/" class="flex items-center gap-2 text-[var(--white)]">
+            <span class="w-8 h-8 flex items-center justify-center rounded-lg border border-[var(--white-icon-tr)] bg-[var(--card)] text-[var(--sec)] font-semibold text-sm">
+              &lt;/&gt;
+            </span>
+            <span class="font-medium">Software Developer</span>
+          </a>
+          <nav>
+            <ul class="flex items-center gap-8">
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    class:list={[
+                      "text-sm transition-colors pb-1",
+                      isActive(item.href)
+                        ? "text-[var(--white)] border-b-2 border-[var(--sec)]"
+                        : "text-[var(--white-icon)] hover:text-[var(--white)]",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a
+            href="/#contact"
+            class="text-sm font-medium text-white px-4 py-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a476ff] hover:opacity-90 transition-opacity shadow-lg shadow-[#7c3aed33]"
+          >
+            Let's talk
+          </a>
+        </div>
+      </header>
 
-<!-- Mobile bottom tab bar -->
-<div class="md:hidden flex justify-center w-full">
-  <nav
-    class="fixed flex left-0 right-0 z-[100] bg-[#0a1020e6] border border-1 border-[var(--white-icon-tr)] backdrop-blur-xl transition-all bottom-0 rounded-t-2xl"
-  >
-    <div class="container mx-auto flex justify-center items-center p-3">
-      <ul class="flex w-full justify-between gap-6">
-        {
-          navItems.map((item) => (
-            <li title={item.label} class="flex-1">
-              <a
-                href={item.href}
-                title={item.label}
-                class="flex flex-col items-center gap-1 text-[var(--white-icon)] transition-colors text-xs"
-              >
-                <span class="flex items-center justify-center w-6 h-6">
-                  <fragment set:html={item.icon} />
-                </span>
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </nav>
-</div>
+      <div class="md:hidden flex justify-center w-full">
+        <nav class="fixed flex left-0 right-0 z-[100] bg-[#0a1020e6] border border-1 border-[var(--white-icon-tr)] backdrop-blur-xl transition-all bottom-0 rounded-t-2xl">
+          <div class="container mx-auto flex justify-center items-center p-3">
+            <ul class="flex w-full justify-between gap-6">
+              {navItems.map((item) => (
+                <li title={item.label} class="flex-1">
+                  <a
+                    href={item.href}
+                    title={item.label}
+                    class="flex flex-col items-center gap-1 text-[var(--white-icon)] transition-colors text-xs"
+                  >
+                    <span class="flex items-center justify-center w-6 h-6">
+                      <fragment set:html={item.icon} />
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </>
+  )
+}
 
 <script>
-  document.querySelectorAll('a[href^="#"]:not([href="#main-content"])').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = e.currentTarget as HTMLAnchorElement;
-      const targetId = target.getAttribute("href")?.substring(1) || "";
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: "smooth",
-        });
-      }
+  document
+    .querySelectorAll<HTMLDetailsElement>(".portfolio .navmenu")
+    .forEach((menu) => {
+      menu.addEventListener("click", (event) => {
+        if ((event.target as HTMLElement).closest("a")) menu.open = false;
+      });
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
     });
-  });
+  document
+    .querySelectorAll(
+      'body:not(.portfolio-page) a[href^="#"]:not([href="#main-content"])',
+    )
+    .forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = e.currentTarget as HTMLAnchorElement;
+        const targetId = target.getAttribute("href")?.substring(1) || "";
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      });
+    });
 </script>
 
 <style>

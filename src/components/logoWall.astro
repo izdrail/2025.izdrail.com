@@ -19,16 +19,16 @@ const technologies = [
 ];
 ---
 
-<div class="py-6">
+<div>
   <div
-    class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 max-w-4xl mx-auto"
+    class="stack-logos flex flex-wrap items-center justify-center gap-x-7 gap-y-4 max-w-4xl mx-auto"
   >
     {
       technologies.map((tech) => (
-        <div class="flex items-center gap-2 group transition-all duration-300">
+        <div class="stack-logo flex items-center gap-2 group transition-all duration-300">
           <img
             src={`/svg/${tech.id}.svg`}
-            alt={tech.label}
+            alt=""
             class="h-6 w-auto object-contain transition-transform group-hover:scale-110 opacity-80"
             width="26"
             height="26"

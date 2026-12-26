@@ -119,7 +119,7 @@ test("izdrail About section contains Stefan's supplied copy verbatim", () => {
   const about = read("src/components/about.astro");
   assert.match(about, /id="about"/);
   assert.match(
-    about,
+    about.replace(/\s+/g, " "),
     /I am super passionate about my work and I seek to make creative and innovative software solutions that are easy to maintain, amazingly user friendly, accurately meet requirements and perform at their best efficiency\. And to do all this while maintaining healthy work relationships with my team and my other colleagues\./,
   );
 });
@@ -159,4 +159,38 @@ test("Gravity Editor detail page has four real previews and the public source li
     assert.ok(src.includes(name + ".webp"));
     assert.ok(existsSync(new URL(`../public/projects/gravity-editor/${name}.webp`, import.meta.url)));
   }
+});
+
+
+test("homepage keeps all approved certifications and its original project and booking destinations", () => {
+  const about = read("src/components/about.astro");
+  assert.match(about, /id="certifications"/);
+  const labels = [...about.matchAll(/<li\s*>([\s\S]*?)<\/li>/g)].map(([, label]) =>
+    label.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+  );
+  assert.deepEqual(labels, [
+    "UiPath RPA Developer Advanced Certification",
+    "SAP IRPA",
+    "S/4HANA Sourcing and Procurement",
+    "SAP FIORI UX",
+    "AWS Architect",
+    "GCP Architect",
+  ]);
+  assert.match(read("src/components/home.astro"), /href="#projects"/);
+  assert.match(read("src/components/contact.astro"), /href="https:\/\/calendly\.com\/laravelagency"/);
+});
+
+
+test("homepage art is local and decorative; the language explorer is still a hydrated component", () => {
+  for (const [component, filename] of [["home", "laptop"], ["about", "dev"], ["contact", "mail"]]) {
+    const src = read(`src/components/${component}.astro`);
+    assert.match(src, new RegExp(`<img\\s+src="/portfolio/${filename}\\.webp"[^>]*alt=""`));
+    const image = readFileSync(new URL(`../public/portfolio/${filename}.webp`, import.meta.url));
+    assert.equal(image.toString("ascii", 8, 12), "WEBP");
+    assert.ok(image.byteLength < 70 * 1024, `${filename} stays under 70 KiB`);
+  }
+  const home = read("src/components/home.astro");
+  assert.match(home, /<div class="brainframe">\s*<LanguageUniverse client:load \/>/);
+  assert.match(read("src/React/LanguageUniverse.tsx"), /<LetterGlitch/);
+  assert.match(read("src/React/SkillsList.tsx"), /aria-expanded=\{expanded\}/);
 });

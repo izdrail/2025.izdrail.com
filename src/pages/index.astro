@@ -7,16 +7,19 @@ import Services from "@/components/services.astro";
 import Contact from "@/components/contact.astro";
 import Projects from "@/components/projects.astro";
 import Footer from "@/components/footer.astro";
+import "@/styles/portfolio.css";
 ---
 
-<Layout title="izdrail.com">
-  <Nav />
-  <main id="main-content" tabindex="-1">
-    <Home />
-    <About />
-    <Services />
-    <Projects />
-    <Contact />
-  </main>
-  <Footer />
+<Layout title="izdrail.com" bodyClass="portfolio-page">
+  <div class="portfolio">
+    <Nav portfolio />
+    <main id="main-content" tabindex="-1">
+      <Home />
+      <About />
+      <Services />
+      <Projects />
+      <Contact />
+    </main>
+    <Footer portfolio />
+  </div>
 </Layout>

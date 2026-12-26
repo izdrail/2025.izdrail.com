@@ -893,7 +893,7 @@ export default function LanguageUniverse({
           Skipped in decorative mode - the page backdrop provides the letters. */}
       {!decorative && (
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.32]"
+          className="language-letters pointer-events-none absolute inset-0 opacity-[0.32]"
           aria-hidden="true"
         >
           <LetterGlitch

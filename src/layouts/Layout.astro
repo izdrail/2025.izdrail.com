@@ -4,6 +4,7 @@ interface Props {
   description?: string;
   image?: string;
   url?: string;
+  bodyClass?: string;
 }
 
 const {
@@ -11,6 +12,7 @@ const {
   description = "Senior Backend Engineer for hire. Freelance Full Stack Developer & Scalable Systems Consultant. Expert in Custom Software Development & AI Automation. Building software since 2010.",
   image = "/og-image.png",
   url = Astro.url.href,
+  bodyClass,
 } = Astro.props;
 
 const canonicalURL = new URL(
@@ -423,7 +425,7 @@ const fullTitle =
       crossorigin="anonymous"
     ></script>
   </head>
-  <body class="bg-[--background] px-4 md:px-6 antialiased">
+  <body class:list={["antialiased", bodyClass ?? "bg-[--background] px-4 md:px-6"]}>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--sec)] focus:text-[#050816] focus:font-medium"
@@ -519,11 +521,11 @@ const fullTitle =
 
   /* Small phones (320px) */
   @media (max-width: 320px) {
-    body {
+    body:not(.portfolio-page) {
       font-size: 14px;
     }
 
-    h1 {
+    body:not(.portfolio-page) h1 {
       font-size: 2rem !important;
     }
 
@@ -535,38 +537,38 @@ const fullTitle =
 
   /* Phones (480px) */
   @media (max-width: 480px) {
-    body {
+    body:not(.portfolio-page) {
       padding-left: 1rem;
       padding-right: 1rem;
     }
 
-    h1 {
+    body:not(.portfolio-page) h1 {
       font-size: 2.5rem !important;
     }
 
-    h2,
-    h3 {
+    body:not(.portfolio-page) h2,
+    body:not(.portfolio-page) h3 {
       font-size: 1.5rem !important;
     }
   }
 
   /* Large phones (576px) */
   @media (min-width: 576px) {
-    body {
+    body:not(.portfolio-page) {
       font-size: 16px;
     }
   }
 
   /* Tablets (768px) - existing breakpoint */
   @media (min-width: 768px) {
-    h1 {
+    body:not(.portfolio-page) h1 {
       font-size: 3.75rem !important;
     }
   }
 
   /* Large tablets (992px) */
   @media (min-width: 992px) {
-    body {
+    body:not(.portfolio-page) {
       font-size: 16px;
     }
 

@@ -22,10 +22,6 @@ import "@/styles/portfolio.css";
     </main>
     <Footer portfolio />
   </div>
-  <script>
-    import { mountProps3D } from "@/lib/props3d";
-    mountProps3D();
-  </script>
   <script is:inline>
     // Homepage motion: staged entrance, scroll reveals, parallax, scroll progress.
     // Progressive enhancement only. Without this script (or with reduced motion)
@@ -166,3 +162,8 @@ import "@/styles/portfolio.css";
     })();
   </script>
 </Layout>
+
+<script>
+  import { mountProps3D } from "@/lib/props3d";
+  mountProps3D();
+</script>

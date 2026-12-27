@@ -92,7 +92,7 @@ const LIGHTS = {
   uFillCol: { value: [0.42, 0.55, 1.0] as Vec3 },
   uRimDir: { value: [0.1, -0.35, -0.9] as Vec3 },
   uRimCol: { value: [0.55, 0.32, 1.0] as Vec3 },
-  uAmbient: { value: [0.1, 0.11, 0.2] as Vec3 },
+  uAmbient: { value: [0.14, 0.15, 0.26] as Vec3 },
 };
 
 let whiteTexture: Texture | null = null;
@@ -306,8 +306,8 @@ function screenCanvas(lines: string[], tint: string) {
   canvas.height = 320;
   const ctx = canvas.getContext("2d")!;
   const bg = ctx.createLinearGradient(0, 0, 512, 320);
-  bg.addColorStop(0, "#0b0f2a");
-  bg.addColorStop(1, "#141033");
+  bg.addColorStop(0, "#070a1e");
+  bg.addColorStop(1, "#0d0a24");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 320);
 
@@ -339,7 +339,7 @@ function screenCanvas(lines: string[], tint: string) {
   });
 
   const glow = ctx.createRadialGradient(256, 320, 20, 256, 320, 320);
-  glow.addColorStop(0, "rgba(120, 90, 255, 0.35)");
+  glow.addColorStop(0, "rgba(120, 90, 255, 0.16)");
   glow.addColorStop(1, "rgba(120, 90, 255, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 512, 320);
@@ -487,8 +487,8 @@ function laptopModel(gl: WebGLRenderingContext) {
     geometry: plane(gl, 2.72, 1.7),
     program: material(gl, {
       map: screenTex,
-      emissive: [0.12, 0.1, 0.28],
-      metal: 0.05,
+      emissive: [0.05, 0.045, 0.13],
+      metal: 0.0,
       shine: 8,
       fresnel: [0, 0, 0],
     }),
@@ -531,8 +531,8 @@ function cube(gl: WebGLRenderingContext, size: number, color: Vec3, glow: number
 export function mountLaptop(container: HTMLElement, reduce: boolean) {
   const stage = createStage(container, 34);
   const { gl, renderer, camera, scene } = stage;
-  camera.position.set(0, 1.25, 5.9);
-  camera.lookAt([0, 0.62, 0]);
+  camera.position.set(0.35, 1.4, 5.5);
+  camera.lookAt([0, 0.55, 0]);
 
   const prop = new Transform();
   prop.setParent(scene);
@@ -593,8 +593,8 @@ export function mountLaptop(container: HTMLElement, reduce: boolean) {
     drag += (dragTarget - drag) * 0.08;
     pitch += (pitchTarget - pitch) * 0.08;
 
-    prop.rotation.y = Math.sin(t * 0.32) * 0.3 + drag;
-    prop.rotation.x = -0.04 + Math.sin(t * 0.26) * 0.02 + pitch;
+    prop.rotation.y = -0.34 + Math.sin(t * 0.32) * 0.26 + drag;
+    prop.rotation.x = -0.06 + Math.sin(t * 0.26) * 0.02 + pitch;
     prop.position.y = Math.sin(t * 0.9) * 0.05;
 
     ringA.rotation.y = t * 0.12;
@@ -631,8 +631,8 @@ export function mountLaptop(container: HTMLElement, reduce: boolean) {
 export function mountFigure(container: HTMLElement, reduce: boolean) {
   const stage = createStage(container, 32);
   const { gl, renderer, camera, scene } = stage;
-  camera.position.set(0, 0.35, 4.6);
-  camera.lookAt([0, 0.1, 0]);
+  camera.position.set(0.25, 0.3, 4.3);
+  camera.lookAt([0, 0.05, 0]);
 
   const prop = new Transform();
   prop.setParent(scene);
@@ -644,64 +644,87 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   const eyeMat = material(gl, { color: [0.08, 0.06, 0.12], metal: 0.8, shine: 120 });
   const frameMat = material(gl, { color: [0.5, 0.34, 0.9], metal: 0.9, shine: 90, emissive: [0.12, 0.05, 0.3] });
 
+  const eyeWhiteMat = material(gl, { color: [0.88, 0.88, 0.97], metal: 0.1, shine: 50 });
+
+  // shoulders and upper body
   const torso = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
-  torso.scale.set(1.06, 1.32, 0.78);
-  torso.position.set(0, -0.28, 0);
+  torso.scale.set(1.5, 1.15, 0.95);
+  torso.position.set(0, -0.62, 0);
   torso.setParent(prop);
 
-  const neck = new Mesh(gl, { geometry: sphere(gl, 0.16, 24), program: skin });
-  neck.position.set(0, 0.36, 0.02);
+  const chest = new Mesh(gl, { geometry: sphere(gl, 0.5, 36), program: hoodie });
+  chest.scale.set(1.24, 0.92, 0.82);
+  chest.position.set(0, -0.18, 0.04);
+  chest.setParent(prop);
+
+  const hood = new Mesh(gl, { geometry: torus(gl, 0.33, 0.12, 48, 12), program: hoodie });
+  hood.rotation.x = Math.PI / 2 - 0.4;
+  hood.position.set(0, 0.0, -0.08);
+  hood.setParent(prop);
+
+  const neck = new Mesh(gl, { geometry: sphere(gl, 0.15, 24), program: skin });
+  neck.scale.set(1, 1.1, 1);
+  neck.position.set(0, 0.16, 0.02);
   neck.setParent(prop);
 
-  const head = new Mesh(gl, { geometry: sphere(gl, 0.44, 44), program: skin });
-  head.scale.set(1, 1.08, 0.96);
-  head.position.set(0, 0.78, 0);
+  const head = new Mesh(gl, { geometry: sphere(gl, 0.36, 44), program: skin });
+  head.scale.set(1, 1.12, 0.98);
+  head.position.set(0, 0.6, 0.02);
   head.setParent(prop);
 
-  const hair = new Mesh(gl, { geometry: sphere(gl, 0.47, 36), program: hairMat });
-  hair.scale.set(1.02, 1.0, 1.02);
-  hair.position.set(0, 0.84, -0.05);
-  hair.setParent(prop);
+  const hairBack = new Mesh(gl, { geometry: sphere(gl, 0.372, 40), program: hairMat });
+  hairBack.scale.set(1.02, 1.06, 1.0);
+  hairBack.position.set(0, 0.66, -0.05);
+  hairBack.setParent(prop);
 
-  const fringe = new Mesh(gl, { geometry: sphere(gl, 0.4, 32), program: hairMat });
-  fringe.scale.set(1.05, 0.42, 0.9);
-  fringe.position.set(0, 1.02, 0.14);
-  fringe.rotation.x = 0.28;
+  const fringe = new Mesh(gl, { geometry: sphere(gl, 0.3, 32), program: hairMat });
+  fringe.scale.set(1.16, 0.46, 0.7);
+  fringe.position.set(0, 0.85, 0.17);
+  fringe.rotation.x = 0.3;
   fringe.setParent(prop);
 
   for (const side of [-1, 1]) {
-    const eye = new Mesh(gl, { geometry: sphere(gl, 0.052, 18), program: eyeMat });
-    eye.position.set(side * 0.15, 0.8, 0.4);
-    eye.setParent(prop);
+    const white = new Mesh(gl, { geometry: sphere(gl, 0.062, 20), program: eyeWhiteMat });
+    white.position.set(side * 0.13, 0.63, 0.31);
+    white.setParent(prop);
 
-    const lens = new Mesh(gl, { geometry: torus(gl, 0.115, 0.021, 40, 10), program: frameMat });
-    lens.position.set(side * 0.155, 0.795, 0.41);
+    const pupil = new Mesh(gl, { geometry: sphere(gl, 0.031, 16), program: eyeMat });
+    pupil.position.set(side * 0.13, 0.63, 0.352);
+    pupil.setParent(prop);
+
+    const brow = new Mesh(gl, { geometry: slab(gl, 0.13, 0.04, 0.03, 0.012), program: hairMat });
+    brow.position.set(side * 0.13, 0.735, 0.315);
+    brow.rotation.z = side * -0.14;
+    brow.setParent(prop);
+
+    const lens = new Mesh(gl, { geometry: torus(gl, 0.1, 0.014, 40, 10), program: frameMat });
+    lens.position.set(side * 0.13, 0.63, 0.35);
     lens.setParent(prop);
 
-    const arm = new Mesh(gl, { geometry: sphere(gl, 0.19, 28), program: hoodie });
-    arm.scale.set(0.85, 2.0, 0.85);
-    arm.position.set(side * 0.58, -0.3, 0.16);
-    arm.rotation.z = side * 0.42;
-    arm.rotation.x = -0.5;
+    const arm = new Mesh(gl, { geometry: sphere(gl, 0.16, 28), program: hoodie });
+    arm.scale.set(0.8, 1.95, 0.8);
+    arm.position.set(side * 0.56, -0.42, 0.12);
+    arm.rotation.z = side * 0.5;
+    arm.rotation.x = -0.34;
     arm.setParent(prop);
 
-    const hand = new Mesh(gl, { geometry: sphere(gl, 0.13, 22), program: skin });
-    hand.position.set(side * 0.42, -0.72, 0.5);
+    const hand = new Mesh(gl, { geometry: sphere(gl, 0.105, 22), program: skin });
+    hand.position.set(side * 0.3, -0.8, 0.42);
     hand.setParent(prop);
   }
 
-  const bridge = new Mesh(gl, { geometry: slab(gl, 0.14, 0.02, 0.02, 0.008), program: frameMat });
-  bridge.position.set(0, 0.795, 0.42);
+  const bridge = new Mesh(gl, { geometry: slab(gl, 0.1, 0.018, 0.018, 0.008), program: frameMat });
+  bridge.position.set(0, 0.632, 0.352);
   bridge.setParent(prop);
 
-  const mouth = new Mesh(gl, { geometry: slab(gl, 0.16, 0.02, 0.03, 0.008), program: eyeMat });
-  mouth.position.set(0, 0.64, 0.42);
+  const mouth = new Mesh(gl, { geometry: slab(gl, 0.12, 0.02, 0.026, 0.009), program: eyeMat });
+  mouth.position.set(0, 0.465, 0.335);
   mouth.setParent(prop);
 
   const miniLaptop = laptopModel(gl);
-  miniLaptop.group.scale.set(0.42, 0.42, 0.42);
-  miniLaptop.group.position.set(0, -0.95, 0.78);
-  miniLaptop.group.rotation.x = 0.18;
+  miniLaptop.group.scale.set(0.3, 0.3, 0.3);
+  miniLaptop.group.position.set(0, -0.92, 0.6);
+  miniLaptop.group.rotation.x = 0.1;
   miniLaptop.group.setParent(prop);
 
   const ringA = rings(gl, prop, 1.55, -0.9, [0.7, 0.4, 1.0], 0.7);
@@ -746,7 +769,7 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
     if (!reduce) clock.t += 0.016;
     const t = clock.t;
     drag += (dragTarget - drag) * 0.08;
-    prop.rotation.y = Math.sin(t * 0.3) * 0.34 + drag;
+    prop.rotation.y = -0.22 + Math.sin(t * 0.3) * 0.3 + drag;
     prop.rotation.x = Math.sin(t * 0.24) * 0.02;
     prop.position.y = Math.sin(t * 0.85) * 0.035;
     ringA.rotation.y = t * 0.1;

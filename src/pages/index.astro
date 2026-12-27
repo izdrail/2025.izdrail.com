@@ -22,4 +22,143 @@ import "@/styles/portfolio.css";
     </main>
     <Footer portfolio />
   </div>
+  <script is:inline>
+    // Homepage motion: staged entrance, scroll reveals, parallax, scroll progress.
+    // Progressive enhancement only. Without this script (or with reduced motion)
+    // the page renders exactly as before, fully visible and static.
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (reduce.matches) return;
+      var page = document.querySelector(".portfolio");
+      if (!page) return;
+      document.documentElement.classList.add("motion");
+
+      var bar = document.createElement("div");
+      bar.className = "pf-progress";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+
+      var aurora = document.createElement("div");
+      aurora.className = "pf-aurora";
+      aurora.setAttribute("aria-hidden", "true");
+      aurora.innerHTML = "<span></span><span></span>";
+      page.insertBefore(aurora, page.firstChild);
+
+      var singles = [
+        ".expertise .eyebrow",
+        ".expertise h2",
+        ".skill-list",
+        ".brainframe",
+        ".about .eyebrow",
+        ".about h2",
+        ".about > .wrap > div:first-child > p",
+        ".certs",
+        ".aboutart",
+        ".services .eyebrow",
+        ".services h2",
+        ".servicelede",
+        ".services .cards > *",
+        ".faq .eyebrow",
+        ".faq h2",
+        ".faq-list > details",
+        ".faqart",
+        ".projects .eyebrow",
+        ".projects h2",
+        ".projects .cards > *",
+        ".githubmore",
+        ".contact .eyebrow",
+        ".contact h2",
+        ".contact > .wrap > div:first-child > p",
+        ".contact .btn",
+        ".contactart",
+      ];
+      var scale = [".brainframe", ".aboutart", ".faqart", ".contactart"];
+      var seen = [];
+
+      singles.forEach(function (selector) {
+        var nodes = page.querySelectorAll(selector);
+        Array.prototype.forEach.call(nodes, function (node, index) {
+          if (node.hasAttribute("data-motion")) return;
+          node.setAttribute(
+            "data-motion",
+            scale.indexOf(selector) > -1 ? "scale" : "up",
+          );
+          if (nodes.length > 1 && index < 7) {
+            node.style.setProperty("--i", String(index));
+          }
+          seen.push(node);
+        });
+      });
+
+      Array.prototype.forEach.call(
+        page.querySelectorAll(".stack .stack-logo"),
+        function (node, index) {
+          if (index < 16) node.style.setProperty("--i", String(index));
+        },
+      );
+
+      if (!("IntersectionObserver" in window)) {
+        seen.forEach(function (node) {
+          node.setAttribute("data-inview", "");
+        });
+      } else {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.setAttribute("data-inview", "");
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+        );
+        seen.forEach(function (node) {
+          io.observe(node);
+        });
+      }
+
+      // FAQ answer reveal.
+      Array.prototype.forEach.call(
+        page.querySelectorAll(".faq details"),
+        function (details) {
+          var answer = details.querySelector("p");
+          if (!answer || !answer.animate) return;
+          details.addEventListener("toggle", function () {
+            if (!details.open) return;
+            answer.animate(
+              [
+                { opacity: 0, transform: "translate3d(0,-6px,0)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { duration: 260, easing: "cubic-bezier(.22,.61,.36,1)" },
+            );
+          });
+        },
+      );
+
+      // Scroll progress plus a gentle hero parallax.
+      var heroArt = page.querySelector(".heroart img");
+      var ticking = false;
+      function paint() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        var max =
+          document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform =
+          "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+        if (heroArt && y < 1400) {
+          heroArt.style.transform =
+            "translate3d(0," + (y * 0.06).toFixed(1) + "px,0)";
+        }
+        ticking = false;
+      }
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(paint);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      paint();
+    })();
+  </script>
 </Layout>

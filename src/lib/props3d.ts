@@ -95,6 +95,20 @@ const LIGHTS = {
   uAmbient: { value: [0.1, 0.11, 0.2] as Vec3 },
 };
 
+let whiteTexture: Texture | null = null;
+function fallbackTexture(gl: WebGLRenderingContext) {
+  if (!whiteTexture) {
+    const c = document.createElement("canvas");
+    c.width = 1;
+    c.height = 1;
+    const ctx = c.getContext("2d")!;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, 1, 1);
+    whiteTexture = new Texture(gl, { image: c, generateMipmaps: false });
+  }
+  return whiteTexture;
+}
+
 function material(
   gl: WebGLRenderingContext,
   opts: {
@@ -116,7 +130,7 @@ function material(
     uShine: { value: opts.shine ?? 40 },
     uEmissive: { value: opts.emissive ?? [0, 0, 0] },
     uFresnel: { value: opts.fresnel ?? [0.05, 0.04, 0.12] },
-    uMap: { value: opts.map ?? null },
+    uMap: { value: opts.map ?? fallbackTexture(gl) },
     uUseMap: { value: opts.map ? 1 : 0 },
     uAlpha: { value: opts.glowAlpha ?? 0.5 },
   };

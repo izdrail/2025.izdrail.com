@@ -90,9 +90,9 @@ const LIGHTS = {
   uKeyCol: { value: [0.95, 0.72, 1.0] as Vec3 },
   uFillDir: { value: [0.85, 0.25, 0.55] as Vec3 },
   uFillCol: { value: [0.42, 0.55, 1.0] as Vec3 },
-  uRimDir: { value: [0.1, -0.35, -0.9] as Vec3 },
-  uRimCol: { value: [0.55, 0.32, 1.0] as Vec3 },
-  uAmbient: { value: [0.14, 0.15, 0.26] as Vec3 },
+  uRimDir: { value: [-0.15, 0.55, -0.85] as Vec3 },
+  uRimCol: { value: [0.85, 0.5, 1.35] as Vec3 },
+  uAmbient: { value: [0.1, 0.11, 0.2] as Vec3 },
 };
 
 let whiteTexture: Texture | null = null;
@@ -648,8 +648,8 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
 
   // ---- body: a bust behind the laptop, the way the illustration frames it ----
   const shoulders = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
-  shoulders.scale.set(1.46, 0.6, 0.72);
-  shoulders.position.set(0, -0.56, 0.02);
+  shoulders.scale.set(1.5, 0.64, 0.74);
+  shoulders.position.set(0, -0.46, 0.02);
   shoulders.setParent(prop);
 
   const upperBody = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodie });
@@ -663,15 +663,15 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   hood.setParent(prop);
 
   const neck = new Mesh(gl, { geometry: sphere(gl, 0.15, 24), program: skinDeep });
-  neck.scale.set(0.9, 1.0, 0.9);
-  neck.position.set(0, 0.08, 0.02);
+  neck.scale.set(1.15, 0.85, 1.05);
+  neck.position.set(0, 0.02, 0.02);
   neck.setParent(prop);
 
   // ---- head (grouped so the whole head can be scaled to the body) ----
   const headGroup = new Transform();
   headGroup.setParent(prop);
   headGroup.scale.set(0.82, 0.82, 0.82);
-  headGroup.position.set(0, 0.1, 0);
+  headGroup.position.set(0, 0.02, 0);
 
   const head = new Mesh(gl, { geometry: sphere(gl, 0.42, 44), program: skin });
   head.scale.set(1, 1.06, 0.98);
@@ -726,6 +726,10 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
     const pupil = new Mesh(gl, { geometry: sphere(gl, 0.031, 16), program: eyeMat });
     pupil.position.set(side * 0.155, 0.47, 0.4);
     pupil.setParent(headGroup);
+
+    const spark = new Mesh(gl, { geometry: sphere(gl, 0.011, 10), program: eyeWhiteMat });
+    spark.position.set(side * 0.145, 0.485, 0.425);
+    spark.setParent(headGroup);
 
     const lid = new Mesh(gl, { geometry: sphere(gl, 0.075, 18), program: skinDeep });
     lid.scale.set(1.1, 0.45, 1.0);

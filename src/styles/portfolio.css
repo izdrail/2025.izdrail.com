@@ -1356,3 +1356,249 @@ html:has(body.portfolio-page) {
 .portfolio .stack .stack-logos {
   max-width: none;
 }
+
+/* ============================================================
+   Homepage motion
+   All movement is gated on prefers-reduced-motion: no-preference,
+   and every reveal is transform/opacity only.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- hero entrance ---- */
+  .portfolio .mast .hero-copy > * {
+    animation: pf-rise 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .portfolio .mast .hero-copy > :nth-child(1) {
+    animation-delay: 0.04s;
+  }
+  .portfolio .mast .hero-copy > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .portfolio .mast .hero-copy > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .portfolio .mast .hero-copy > :nth-child(4) {
+    animation-delay: 0.28s;
+  }
+  .portfolio .mast .hero-copy > :nth-child(5) {
+    animation-delay: 0.36s;
+  }
+  .portfolio .heroart {
+    animation:
+      pf-art-in 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s both,
+      pf-float 9s ease-in-out 1.5s infinite;
+  }
+  .portfolio .heroart img {
+    will-change: transform;
+  }
+  .portfolio .hero h1 em {
+    background-size: 220% 100%;
+    animation: pf-shimmer 12s ease-in-out infinite alternate;
+  }
+
+  /* ---- stack logos ---- */
+  .portfolio .stack .stack-logo {
+    animation: pf-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 28ms);
+  }
+
+  /* ---- scroll reveals ---- */
+  html.motion .portfolio [data-motion] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 65ms);
+  }
+  html.motion .portfolio [data-motion="scale"] {
+    transform: translate3d(0, 20px, 0) scale(0.965);
+  }
+  html.motion .portfolio [data-motion][data-inview] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- hover motion ---- */
+  .portfolio .service,
+  .portfolio .project,
+  .portfolio .social,
+  .portfolio .appicon,
+  .portfolio .thumb img,
+  .portfolio .btn svg,
+  .portfolio .skill-chevron,
+  .portfolio .githubmore a {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.3s ease,
+      filter 0.3s ease;
+  }
+  .portfolio .service:hover,
+  .portfolio .project:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: #b7a4ff5c;
+    box-shadow:
+      0 18px 44px -18px #4b2ea070,
+      inset 0 1px #ffffff14;
+  }
+  .portfolio .service:hover .appicon {
+    transform: translate3d(0, -1px, 0) scale(1.07);
+    box-shadow:
+      inset 0 1px #fff3,
+      0 0 26px #8a4bff4d;
+  }
+  .portfolio .project:hover .thumb img {
+    transform: scale(1.045);
+  }
+  .portfolio .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .portfolio .btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .portfolio .btn::after {
+    content: "";
+    position: absolute;
+    inset: -40% -10%;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 38%,
+      #ffffff4d 50%,
+      transparent 62%
+    );
+    transform: translateX(-140%);
+  }
+  .portfolio .btn:hover::after {
+    animation: pf-sweep 0.85s ease-out;
+  }
+  .portfolio .faq summary i:after {
+    transition: transform 0.28s ease;
+  }
+  .portfolio .navmenu[open] nav a {
+    animation: pf-rise 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .portfolio .navmenu[open] nav a:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .portfolio .navmenu[open] nav a:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .portfolio .navmenu[open] nav a:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+
+  /* ---- ambient background ---- */
+  .portfolio .pf-aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .portfolio .pf-aurora span {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+  .portfolio .pf-aurora span:first-child {
+    width: 46vw;
+    height: 46vw;
+    left: -10vw;
+    top: 4vh;
+    background: radial-gradient(circle at 50% 50%, #6b2bf05e, transparent 68%);
+    animation: pf-aurora 34s ease-in-out infinite alternate;
+  }
+  .portfolio .pf-aurora span:last-child {
+    width: 42vw;
+    height: 42vw;
+    right: -8vw;
+    top: 36vh;
+    background: radial-gradient(circle at 50% 50%, #1f52ff47, transparent 70%);
+    animation: pf-aurora 43s ease-in-out 2s infinite alternate-reverse;
+  }
+}
+
+/* ---- scroll progress ---- */
+.pf-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 60;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, #c079ff, #6f78ff 55%, #5eccff);
+  box-shadow: 0 0 12px #8a5bff9e;
+}
+
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pf-art-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pf-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+@keyframes pf-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes pf-sweep {
+  from {
+    transform: translateX(-140%);
+  }
+  to {
+    transform: translateX(140%);
+  }
+}
+@keyframes pf-aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-progress {
+    display: none;
+  }
+  .portfolio .mast .hero-copy > *,
+  .portfolio .heroart,
+  .portfolio .hero h1 em,
+  .portfolio .stack .stack-logo {
+    animation: none !important;
+  }
+}

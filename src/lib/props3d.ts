@@ -631,8 +631,8 @@ export function mountLaptop(container: HTMLElement, reduce: boolean) {
 export function mountFigure(container: HTMLElement, reduce: boolean) {
   const stage = createStage(container, 30);
   const { gl, renderer, camera, scene } = stage;
-  camera.position.set(0.34, 0.34, 4.5);
-  camera.lookAt([0, -0.3, 0]);
+  camera.position.set(0.3, 0.42, 4.35);
+  camera.lookAt([0, -0.2, 0]);
 
   const prop = new Transform();
   prop.setParent(scene);
@@ -646,171 +646,149 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   const eyeMat = material(gl, { color: [0.06, 0.05, 0.1], metal: 0.7, shine: 110 });
   const frameMat = material(gl, { color: [0.5, 0.35, 0.92], metal: 0.9, shine: 90, emissive: [0.1, 0.04, 0.26] });
 
-  // ---- body ----
-  const chest = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
-  chest.scale.set(1.1, 1.12, 0.74);
-  chest.position.set(0, -0.82, 0);
-  chest.setParent(prop);
+  // ---- body: a bust behind the laptop, the way the illustration frames it ----
+  const shoulders = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
+  shoulders.scale.set(1.18, 0.54, 0.64);
+  shoulders.position.set(0, -0.52, 0.02);
+  shoulders.setParent(prop);
 
-  const waist = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodie });
-  waist.scale.set(0.94, 0.72, 0.66);
-  waist.position.set(0, -1.24, 0.02);
-  waist.setParent(prop);
+  const upperBody = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodie });
+  upperBody.scale.set(0.92, 0.6, 0.56);
+  upperBody.position.set(0, -0.86, 0.02);
+  upperBody.setParent(prop);
 
-  for (const side of [-1, 1]) {
-    const shoulder = new Mesh(gl, { geometry: sphere(gl, 0.26, 28), program: hoodie });
-    shoulder.scale.set(1.0, 0.92, 0.92);
-    shoulder.position.set(side * 0.44, -0.42, 0);
-    shoulder.setParent(prop);
-  }
-
-  // hood collar, open at the front
-  const hood = new Mesh(gl, { geometry: torus(gl, 0.27, 0.085, 48, 12), program: hoodieDeep });
-  hood.rotation.x = Math.PI / 2 - 0.6;
-  hood.position.set(0, -0.06, -0.12);
-  hood.scale.set(1, 1, 0.85);
+  const hood = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodieDeep });
+  hood.scale.set(0.86, 0.44, 0.46);
+  hood.position.set(0, -0.24, -0.24);
   hood.setParent(prop);
 
-  for (const side of [-1, 1]) {
-    const string = new Mesh(gl, { geometry: sphere(gl, 0.05, 14), program: hoodieDeep });
-    string.scale.set(0.22, 2.6, 0.22);
-    string.position.set(side * 0.09, -0.34, 0.28);
-    string.rotation.x = -0.16;
-    string.setParent(prop);
-  }
-
-  const neck = new Mesh(gl, { geometry: sphere(gl, 0.13, 24), program: skinDeep });
-  neck.scale.set(0.92, 0.95, 0.92);
-  neck.position.set(0, 0.08, 0.0);
+  const neck = new Mesh(gl, { geometry: sphere(gl, 0.15, 24), program: skinDeep });
+  neck.scale.set(0.9, 1.0, 0.9);
+  neck.position.set(0, 0.08, 0.02);
   neck.setParent(prop);
 
   // ---- head ----
-  const head = new Mesh(gl, { geometry: sphere(gl, 0.34, 44), program: skin });
-  head.scale.set(1, 1.08, 0.98);
-  head.position.set(0, 0.5, 0.02);
+  const head = new Mesh(gl, { geometry: sphere(gl, 0.42, 44), program: skin });
+  head.scale.set(1, 1.06, 0.98);
+  head.position.set(0, 0.45, 0.02);
   head.setParent(prop);
 
-  const jaw = new Mesh(gl, { geometry: sphere(gl, 0.3, 32), program: skin });
-  jaw.scale.set(0.92, 0.78, 0.9);
-  jaw.position.set(0, 0.4, 0.04);
+  const jaw = new Mesh(gl, { geometry: sphere(gl, 0.37, 32), program: skin });
+  jaw.scale.set(0.94, 0.8, 0.92);
+  jaw.position.set(0, 0.33, 0.04);
   jaw.setParent(prop);
 
   for (const side of [-1, 1]) {
-    const ear = new Mesh(gl, { geometry: sphere(gl, 0.075, 20), program: skinDeep });
-    ear.scale.set(0.55, 1, 0.85);
-    ear.position.set(side * 0.33, 0.5, 0);
+    const ear = new Mesh(gl, { geometry: sphere(gl, 0.09, 20), program: skinDeep });
+    ear.scale.set(0.5, 1, 0.85);
+    ear.position.set(side * 0.41, 0.45, 0.0);
     ear.setParent(prop);
   }
 
-  const nose = new Mesh(gl, { geometry: sphere(gl, 0.045, 18), program: skinDeep });
+  const nose = new Mesh(gl, { geometry: sphere(gl, 0.055, 18), program: skinDeep });
   nose.scale.set(1, 1.15, 1.35);
-  nose.position.set(0, 0.47, 0.33);
+  nose.position.set(0, 0.41, 0.41);
   nose.setParent(prop);
 
-  // hair: back cap, top volume, fringe tufts
-  const hairBack = new Mesh(gl, { geometry: sphere(gl, 0.352, 40), program: hairMat });
-  hairBack.scale.set(1.02, 1.04, 1.0);
-  hairBack.position.set(0, 0.56, -0.05);
+  const hairBack = new Mesh(gl, { geometry: sphere(gl, 0.435, 40), program: hairMat });
+  hairBack.scale.set(1.02, 1.03, 1.0);
+  hairBack.position.set(0, 0.5, -0.06);
   hairBack.setParent(prop);
 
-  const hairTop = new Mesh(gl, { geometry: sphere(gl, 0.33, 36), program: hairMat });
-  hairTop.scale.set(1.04, 0.8, 1.02);
-  hairTop.position.set(0, 0.7, -0.02);
+  const hairTop = new Mesh(gl, { geometry: sphere(gl, 0.4, 36), program: hairMat });
+  hairTop.scale.set(1.02, 0.82, 1.0);
+  hairTop.position.set(0, 0.66, -0.02);
   hairTop.setParent(prop);
 
   const tufts: [number, number, number, number, number][] = [
-    [-0.16, 0.72, 0.24, 0.55, 0.22],
-    [0.02, 0.75, 0.26, 0.5, 0.2],
-    [0.2, 0.71, 0.22, 0.6, 0.26],
+    [-0.2, 0.68, 0.28, 0.5, 0.24],
+    [0.0, 0.71, 0.3, 0.46, 0.22],
+    [0.22, 0.67, 0.26, 0.55, 0.28],
   ];
   tufts.forEach(([x, y, z, sy, sz]) => {
-    const tuft = new Mesh(gl, { geometry: sphere(gl, 0.14, 20), program: hairMat });
+    const tuft = new Mesh(gl, { geometry: sphere(gl, 0.17, 20), program: hairMat });
     tuft.scale.set(0.9, sy, sz);
     tuft.position.set(x, y, z);
-    tuft.rotation.z = x * -0.6;
+    tuft.rotation.z = x * -0.5;
     tuft.setParent(prop);
   });
 
   for (const side of [-1, 1]) {
-    // eye
-    const white = new Mesh(gl, { geometry: sphere(gl, 0.058, 20), program: eyeWhiteMat });
-    white.position.set(side * 0.125, 0.53, 0.29);
+    const white = new Mesh(gl, { geometry: sphere(gl, 0.07, 20), program: eyeWhiteMat });
+    white.position.set(side * 0.155, 0.47, 0.35);
     white.setParent(prop);
 
-    const pupil = new Mesh(gl, { geometry: sphere(gl, 0.029, 16), program: eyeMat });
-    pupil.position.set(side * 0.125, 0.53, 0.33);
+    const pupil = new Mesh(gl, { geometry: sphere(gl, 0.035, 16), program: eyeMat });
+    pupil.position.set(side * 0.155, 0.47, 0.4);
     pupil.setParent(prop);
 
-    // upper lid gives the face some shape
-    const lid = new Mesh(gl, { geometry: sphere(gl, 0.062, 18), program: skinDeep });
+    const lid = new Mesh(gl, { geometry: sphere(gl, 0.075, 18), program: skinDeep });
     lid.scale.set(1.1, 0.45, 1.0);
-    lid.position.set(side * 0.125, 0.567, 0.295);
+    lid.position.set(side * 0.155, 0.515, 0.355);
     lid.setParent(prop);
 
-    const brow = new Mesh(gl, { geometry: slab(gl, 0.12, 0.038, 0.026, 0.011), program: hairMat });
-    brow.position.set(side * 0.125, 0.63, 0.295);
-    brow.rotation.z = side * -0.16;
+    const brow = new Mesh(gl, { geometry: slab(gl, 0.15, 0.045, 0.03, 0.012), program: hairMat });
+    brow.position.set(side * 0.155, 0.6, 0.36);
+    brow.rotation.z = side * -0.15;
     brow.setParent(prop);
 
-    // glasses: lens, temple arm back to the ear
-    const lens = new Mesh(gl, { geometry: torus(gl, 0.095, 0.013, 40, 10), program: frameMat });
-    lens.position.set(side * 0.125, 0.53, 0.325);
+    const lens = new Mesh(gl, { geometry: torus(gl, 0.115, 0.015, 40, 10), program: frameMat });
+    lens.position.set(side * 0.155, 0.47, 0.39);
     lens.setParent(prop);
 
     const temple = new Mesh(gl, { geometry: sphere(gl, 0.05, 12), program: frameMat });
-    temple.scale.set(0.2, 0.2, 3.4);
-    temple.position.set(side * 0.235, 0.545, 0.16);
-    temple.rotation.y = side * 0.22;
+    temple.scale.set(0.18, 0.18, 3.0);
+    temple.position.set(side * 0.29, 0.49, 0.2);
+    temple.rotation.y = side * 0.2;
     temple.setParent(prop);
   }
 
-  const bridge = new Mesh(gl, { geometry: slab(gl, 0.09, 0.016, 0.016, 0.007), program: frameMat });
-  bridge.position.set(0, 0.532, 0.328);
+  const bridge = new Mesh(gl, { geometry: slab(gl, 0.1, 0.018, 0.018, 0.008), program: frameMat });
+  bridge.position.set(0, 0.472, 0.395);
   bridge.setParent(prop);
 
-  // a small smile built from an arc of spheres
   for (let i = -2; i <= 2; i++) {
-    const dot = new Mesh(gl, { geometry: sphere(gl, 0.016, 12), program: skinDeep });
-    dot.position.set(i * 0.028, 0.375 - Math.abs(i) * 0.004 + (Math.abs(i) === 2 ? 0.012 : 0), 0.315);
+    const dot = new Mesh(gl, { geometry: sphere(gl, 0.018, 12), program: skinDeep });
+    dot.position.set(i * 0.032, 0.3 - Math.abs(i) * 0.004 + (Math.abs(i) === 2 ? 0.014 : 0), 0.385);
     dot.setParent(prop);
   }
 
-  // ---- arms: upper arm and forearm so the pose can bend ----
+  // ---- arms reaching to the keyboard ----
   for (const side of [-1, 1]) {
-    const upper = new Mesh(gl, { geometry: sphere(gl, 0.13, 24), program: hoodie });
-    upper.scale.set(0.95, 1.9, 0.95);
-    upper.position.set(side * 0.52, -0.62, 0.06);
-    upper.rotation.z = side * 0.3;
-    upper.rotation.x = -0.18;
+    const upper = new Mesh(gl, { geometry: sphere(gl, 0.145, 24), program: hoodie });
+    upper.scale.set(0.95, 1.8, 0.95);
+    upper.position.set(side * 0.6, -0.72, 0.26);
+    upper.rotation.z = side * 0.26;
+    upper.rotation.x = -0.4;
     upper.setParent(prop);
 
-    const fore = new Mesh(gl, { geometry: sphere(gl, 0.115, 24), program: hoodie });
-    fore.scale.set(0.95, 1.7, 0.95);
-    fore.position.set(side * 0.47, -1.0, 0.34);
-    fore.rotation.z = side * 0.16;
-    fore.rotation.x = -0.95;
+    const fore = new Mesh(gl, { geometry: sphere(gl, 0.125, 24), program: hoodie });
+    fore.scale.set(0.95, 1.6, 0.95);
+    fore.position.set(side * 0.52, -1.0, 0.58);
+    fore.rotation.z = side * 0.14;
+    fore.rotation.x = -1.05;
     fore.setParent(prop);
 
-    const cuff = new Mesh(gl, { geometry: torus(gl, 0.085, 0.03, 24, 8), program: hoodieDeep });
-    cuff.rotation.x = Math.PI / 2 - 0.95;
-    cuff.position.set(side * 0.44, -1.13, 0.46);
+    const cuff = new Mesh(gl, { geometry: torus(gl, 0.09, 0.032, 24, 8), program: hoodieDeep });
+    cuff.rotation.x = Math.PI / 2 - 1.0;
+    cuff.position.set(side * 0.48, -1.1, 0.68);
     cuff.setParent(prop);
 
-    const hand = new Mesh(gl, { geometry: sphere(gl, 0.095, 22), program: skin });
-    hand.scale.set(1.1, 0.8, 1.2);
-    hand.position.set(side * 0.42, -1.19, 0.52);
+    const hand = new Mesh(gl, { geometry: sphere(gl, 0.105, 22), program: skin });
+    hand.scale.set(1.15, 0.78, 1.25);
+    hand.position.set(side * 0.45, -1.16, 0.78);
     hand.setParent(prop);
 
-    const thumb = new Mesh(gl, { geometry: sphere(gl, 0.04, 14), program: skin });
+    const thumb = new Mesh(gl, { geometry: sphere(gl, 0.045, 14), program: skin });
     thumb.scale.set(0.8, 0.8, 1.5);
-    thumb.position.set(side * 0.34, -1.18, 0.56);
+    thumb.position.set(side * 0.36, -1.15, 0.82);
     thumb.setParent(prop);
   }
 
   const miniLaptop = laptopModel(gl);
-  miniLaptop.group.scale.set(0.42, 0.42, 0.42);
-  miniLaptop.group.position.set(0, -1.34, 0.66);
-  miniLaptop.group.rotation.x = 0.12;
+  miniLaptop.group.scale.set(0.5, 0.5, 0.5);
+  miniLaptop.group.position.set(0, -1.42, 0.92);
+  miniLaptop.group.rotation.x = 0.1;
   miniLaptop.group.setParent(prop);
 
   const ringA = rings(gl, prop, 1.15, -1.32, [0.7, 0.4, 1.0], 0.75);

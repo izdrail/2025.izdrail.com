@@ -631,8 +631,8 @@ export function mountLaptop(container: HTMLElement, reduce: boolean) {
 export function mountFigure(container: HTMLElement, reduce: boolean) {
   const stage = createStage(container, 32);
   const { gl, renderer, camera, scene } = stage;
-  camera.position.set(0.25, 0.3, 4.3);
-  camera.lookAt([0, 0.05, 0]);
+  camera.position.set(0.3, 0.42, 4.9);
+  camera.lookAt([0, -0.18, 0]);
 
   const prop = new Transform();
   prop.setParent(scene);
@@ -648,14 +648,16 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
 
   // shoulders and upper body
   const torso = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
-  torso.scale.set(1.5, 1.15, 0.95);
-  torso.position.set(0, -0.62, 0);
+  torso.scale.set(1.16, 1.0, 0.7);
+  torso.position.set(0, -0.78, 0);
   torso.setParent(prop);
 
-  const chest = new Mesh(gl, { geometry: sphere(gl, 0.5, 36), program: hoodie });
-  chest.scale.set(1.24, 0.92, 0.82);
-  chest.position.set(0, -0.18, 0.04);
-  chest.setParent(prop);
+  for (const side of [-1, 1]) {
+    const shoulder = new Mesh(gl, { geometry: sphere(gl, 0.3, 28), program: hoodie });
+    shoulder.scale.set(1.0, 0.85, 0.85);
+    shoulder.position.set(side * 0.5, -0.3, 0.02);
+    shoulder.setParent(prop);
+  }
 
   const hood = new Mesh(gl, { geometry: torus(gl, 0.33, 0.12, 48, 12), program: hoodie });
   hood.rotation.x = Math.PI / 2 - 0.4;
@@ -701,15 +703,15 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
     lens.position.set(side * 0.13, 0.63, 0.35);
     lens.setParent(prop);
 
-    const arm = new Mesh(gl, { geometry: sphere(gl, 0.16, 28), program: hoodie });
-    arm.scale.set(0.8, 1.95, 0.8);
-    arm.position.set(side * 0.56, -0.42, 0.12);
-    arm.rotation.z = side * 0.5;
-    arm.rotation.x = -0.34;
+    const arm = new Mesh(gl, { geometry: sphere(gl, 0.15, 28), program: hoodie });
+    arm.scale.set(0.62, 1.7, 0.62);
+    arm.position.set(side * 0.62, -0.72, 0.28);
+    arm.rotation.z = side * 0.62;
+    arm.rotation.x = -0.55;
     arm.setParent(prop);
 
-    const hand = new Mesh(gl, { geometry: sphere(gl, 0.105, 22), program: skin });
-    hand.position.set(side * 0.3, -0.8, 0.42);
+    const hand = new Mesh(gl, { geometry: sphere(gl, 0.1, 22), program: skin });
+    hand.position.set(side * 0.42, -1.0, 0.62);
     hand.setParent(prop);
   }
 
@@ -722,9 +724,9 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   mouth.setParent(prop);
 
   const miniLaptop = laptopModel(gl);
-  miniLaptop.group.scale.set(0.3, 0.3, 0.3);
-  miniLaptop.group.position.set(0, -0.92, 0.6);
-  miniLaptop.group.rotation.x = 0.1;
+  miniLaptop.group.scale.set(0.4, 0.4, 0.4);
+  miniLaptop.group.position.set(0, -1.16, 0.72);
+  miniLaptop.group.rotation.x = 0.14;
   miniLaptop.group.setParent(prop);
 
   const ringA = rings(gl, prop, 1.55, -0.9, [0.7, 0.4, 1.0], 0.7);

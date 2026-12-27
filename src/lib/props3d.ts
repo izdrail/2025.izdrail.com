@@ -648,14 +648,21 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
 
   // ---- body: a bust behind the laptop, the way the illustration frames it ----
   const shoulders = new Mesh(gl, { geometry: sphere(gl, 0.5, 40), program: hoodie });
-  shoulders.scale.set(1.5, 0.64, 0.74);
-  shoulders.position.set(0, -0.46, 0.02);
+  shoulders.scale.set(1.42, 0.56, 0.7);
+  shoulders.position.set(0, -0.44, 0.02);
   shoulders.setParent(prop);
 
   const upperBody = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodie });
   upperBody.scale.set(1.0, 0.62, 0.6);
   upperBody.position.set(0, -0.92, 0.02);
   upperBody.setParent(prop);
+
+  for (const side of [-1, 1]) {
+    const deltoid = new Mesh(gl, { geometry: sphere(gl, 0.24, 26), program: hoodie });
+    deltoid.scale.set(0.9, 0.95, 0.9);
+    deltoid.position.set(side * 0.6, -0.5, 0.04);
+    deltoid.setParent(prop);
+  }
 
   const hood = new Mesh(gl, { geometry: sphere(gl, 0.5, 32), program: hoodieDeep });
   hood.scale.set(0.86, 0.44, 0.46);
@@ -719,16 +726,16 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   });
 
   for (const side of [-1, 1]) {
-    const white = new Mesh(gl, { geometry: sphere(gl, 0.062, 20), program: eyeWhiteMat });
-    white.position.set(side * 0.155, 0.47, 0.35);
+    const white = new Mesh(gl, { geometry: sphere(gl, 0.072, 22), program: eyeWhiteMat });
+    white.position.set(side * 0.155, 0.472, 0.355);
     white.setParent(headGroup);
 
-    const pupil = new Mesh(gl, { geometry: sphere(gl, 0.031, 16), program: eyeMat });
-    pupil.position.set(side * 0.155, 0.47, 0.4);
+    const pupil = new Mesh(gl, { geometry: sphere(gl, 0.028, 16), program: eyeMat });
+    pupil.position.set(side * 0.155, 0.472, 0.412);
     pupil.setParent(headGroup);
 
     const spark = new Mesh(gl, { geometry: sphere(gl, 0.011, 10), program: eyeWhiteMat });
-    spark.position.set(side * 0.145, 0.485, 0.425);
+    spark.position.set(side * 0.146, 0.484, 0.428);
     spark.setParent(headGroup);
 
     const lid = new Mesh(gl, { geometry: sphere(gl, 0.075, 18), program: skinDeep });
@@ -736,13 +743,13 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
     lid.position.set(side * 0.155, 0.515, 0.355);
     lid.setParent(headGroup);
 
-    const brow = new Mesh(gl, { geometry: slab(gl, 0.15, 0.045, 0.03, 0.012), program: hairMat });
-    brow.position.set(side * 0.155, 0.6, 0.36);
+    const brow = new Mesh(gl, { geometry: slab(gl, 0.125, 0.028, 0.022, 0.01), program: hairMat });
+    brow.position.set(side * 0.155, 0.585, 0.375);
     brow.rotation.z = side * -0.15;
     brow.setParent(headGroup);
 
-    const lens = new Mesh(gl, { geometry: torus(gl, 0.108, 0.011, 40, 10), program: frameMat });
-    lens.position.set(side * 0.155, 0.47, 0.39);
+    const lens = new Mesh(gl, { geometry: torus(gl, 0.125, 0.008, 44, 10), program: frameMat });
+    lens.position.set(side * 0.16, 0.472, 0.405);
     lens.setParent(headGroup);
 
     const temple = new Mesh(gl, { geometry: sphere(gl, 0.05, 12), program: frameMat });
@@ -753,7 +760,7 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   }
 
   const bridge = new Mesh(gl, { geometry: slab(gl, 0.1, 0.018, 0.018, 0.008), program: frameMat });
-  bridge.position.set(0, 0.472, 0.395);
+  bridge.position.set(0, 0.478, 0.408);
   bridge.setParent(headGroup);
 
   for (let i = -2; i <= 2; i++) {

@@ -659,68 +659,69 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
     shoulder.setParent(prop);
   }
 
-  const hood = new Mesh(gl, { geometry: torus(gl, 0.33, 0.12, 48, 12), program: hoodie });
-  hood.rotation.x = Math.PI / 2 - 0.4;
-  hood.position.set(0, 0.0, -0.08);
+  const hood = new Mesh(gl, { geometry: torus(gl, 0.3, 0.09, 48, 12), program: hoodie });
+  hood.rotation.x = Math.PI / 2 - 0.55;
+  hood.position.set(0, -0.02, -0.2);
+  hood.scale.set(1, 1, 0.8);
   hood.setParent(prop);
 
-  const neck = new Mesh(gl, { geometry: sphere(gl, 0.15, 24), program: skin });
-  neck.scale.set(1, 1.1, 1);
-  neck.position.set(0, 0.16, 0.02);
+  const neck = new Mesh(gl, { geometry: sphere(gl, 0.13, 24), program: skin });
+  neck.scale.set(0.95, 0.9, 0.95);
+  neck.position.set(0, 0.14, 0.0);
   neck.setParent(prop);
 
   const head = new Mesh(gl, { geometry: sphere(gl, 0.36, 44), program: skin });
   head.scale.set(1, 1.12, 0.98);
-  head.position.set(0, 0.6, 0.02);
+  head.position.set(0, 0.56, 0.02);
   head.setParent(prop);
 
   const hairBack = new Mesh(gl, { geometry: sphere(gl, 0.372, 40), program: hairMat });
   hairBack.scale.set(1.02, 1.06, 1.0);
-  hairBack.position.set(0, 0.66, -0.05);
+  hairBack.position.set(0, 0.62, -0.05);
   hairBack.setParent(prop);
 
   const fringe = new Mesh(gl, { geometry: sphere(gl, 0.3, 32), program: hairMat });
   fringe.scale.set(1.16, 0.46, 0.7);
-  fringe.position.set(0, 0.85, 0.17);
+  fringe.position.set(0, 0.81, 0.17);
   fringe.rotation.x = 0.3;
   fringe.setParent(prop);
 
   for (const side of [-1, 1]) {
     const white = new Mesh(gl, { geometry: sphere(gl, 0.062, 20), program: eyeWhiteMat });
-    white.position.set(side * 0.13, 0.63, 0.31);
+    white.position.set(side * 0.13, 0.59, 0.31);
     white.setParent(prop);
 
     const pupil = new Mesh(gl, { geometry: sphere(gl, 0.031, 16), program: eyeMat });
-    pupil.position.set(side * 0.13, 0.63, 0.352);
+    pupil.position.set(side * 0.13, 0.59, 0.352);
     pupil.setParent(prop);
 
     const brow = new Mesh(gl, { geometry: slab(gl, 0.13, 0.04, 0.03, 0.012), program: hairMat });
-    brow.position.set(side * 0.13, 0.735, 0.315);
+    brow.position.set(side * 0.13, 0.695, 0.315);
     brow.rotation.z = side * -0.14;
     brow.setParent(prop);
 
     const lens = new Mesh(gl, { geometry: torus(gl, 0.1, 0.014, 40, 10), program: frameMat });
-    lens.position.set(side * 0.13, 0.63, 0.35);
+    lens.position.set(side * 0.13, 0.59, 0.35);
     lens.setParent(prop);
 
     const arm = new Mesh(gl, { geometry: sphere(gl, 0.15, 28), program: hoodie });
     arm.scale.set(0.62, 1.7, 0.62);
-    arm.position.set(side * 0.62, -0.72, 0.28);
-    arm.rotation.z = side * 0.62;
+    arm.position.set(side * 0.55, -0.7, 0.3);
+    arm.rotation.z = side * 0.42;
     arm.rotation.x = -0.55;
     arm.setParent(prop);
 
     const hand = new Mesh(gl, { geometry: sphere(gl, 0.1, 22), program: skin });
-    hand.position.set(side * 0.42, -1.0, 0.62);
+    hand.position.set(side * 0.38, -1.0, 0.62);
     hand.setParent(prop);
   }
 
   const bridge = new Mesh(gl, { geometry: slab(gl, 0.1, 0.018, 0.018, 0.008), program: frameMat });
-  bridge.position.set(0, 0.632, 0.352);
+  bridge.position.set(0, 0.592, 0.352);
   bridge.setParent(prop);
 
   const mouth = new Mesh(gl, { geometry: slab(gl, 0.12, 0.02, 0.026, 0.009), program: eyeMat });
-  mouth.position.set(0, 0.465, 0.335);
+  mouth.position.set(0, 0.425, 0.335);
   mouth.setParent(prop);
 
   const miniLaptop = laptopModel(gl);

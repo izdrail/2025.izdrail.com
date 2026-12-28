@@ -1644,26 +1644,18 @@ html:has(body.portfolio-page) {
 }
 
 .portfolio .portfolio-footer .footerart {
-  position: absolute;
-  right: 132px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: relative;
+  order: 3;
+  flex: 0 0 auto;
   width: 132px;
   height: 80px;
+  margin: 0 10px 0 auto;
   pointer-events: none;
-  z-index: 0;
-}
-.portfolio .portfolio-footer .wrap {
-  position: relative;
-  z-index: 1;
 }
 @media (max-width: 720px) {
   .portfolio .portfolio-footer .footerart {
-    right: 84px;
-    top: 6px;
-    transform: none;
     width: 84px;
     height: 56px;
-    opacity: 0.85;
+    margin: 0 4px 0 auto;
   }
 }

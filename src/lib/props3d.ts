@@ -882,8 +882,14 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
 export function mountFooterArt(container: HTMLElement, reduce: boolean) {
   const stage = createStage(container, 36);
   const { gl, renderer, camera, scene } = stage;
-  camera.position.set(0, 0.32, 5.2);
+  const fit = () => {
+    const zoom = Math.max(1, Math.min(2.1, (container.clientHeight || 80) / 80));
+    camera.position.set(0, 0.32, 5.2 / zoom);
+  };
+  fit();
   camera.lookAt([0, 0.08, 0]);
+  const fitObserver = new ResizeObserver(fit);
+  fitObserver.observe(container);
 
   const prop = new Transform();
   prop.setParent(scene);
@@ -927,6 +933,7 @@ export function mountFooterArt(container: HTMLElement, reduce: boolean) {
   return () => {
     cancelAnimationFrame(raf);
     io.disconnect();
+    fitObserver.disconnect();
     stage.dispose();
   };
 }

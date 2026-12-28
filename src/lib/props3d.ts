@@ -882,15 +882,10 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
 export function mountProps3D() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const laptopEl = document.querySelector<HTMLElement>(".portfolio .heroart");
-  const figureEl = document.querySelector<HTMLElement>(".portfolio .aboutart");
   const mounts: HTMLElement[] = [];
   if (laptopEl) {
     laptopEl.dataset.prop3d = "laptop";
     mounts.push(laptopEl);
-  }
-  if (figureEl) {
-    figureEl.dataset.prop3d = "figure";
-    mounts.push(figureEl);
   }
   if (!mounts.length) return;
 
@@ -903,7 +898,7 @@ export function mountProps3D() {
     const kind = el.dataset.prop3d;
     try {
       if (kind === "laptop") mountLaptop(el, reduce);
-      if (kind === "figure") mountFigure(el, reduce);
+      // The About section keeps its original illustration; the modelled figure is not mounted.
       el.classList.add("prop3d-ready");
     } catch {
       el.classList.remove("prop3d-ready");

@@ -877,16 +877,75 @@ export function mountFigure(container: HTMLElement, reduce: boolean) {
   };
 }
 
+/* ---------- footer scene ---------- */
+
+export function mountFooterArt(container: HTMLElement, reduce: boolean) {
+  const stage = createStage(container, 36);
+  const { gl, renderer, camera, scene } = stage;
+  camera.position.set(0, 0.32, 5.2);
+  camera.lookAt([0, 0.08, 0]);
+
+  const prop = new Transform();
+  prop.setParent(scene);
+
+  const ringA = rings(gl, prop, 1.12, -0.04, [0.72, 0.42, 1.0], 0.9);
+  ringA.rotation.x = 0.5;
+  const ringB = rings(gl, prop, 1.5, 0.02, [0.35, 0.55, 1.0], 0.55);
+  ringB.rotation.x = -0.34;
+
+  const core = cube(gl, 0.42, [0.55, 0.34, 1.0], 0.75);
+  core.setParent(prop);
+
+  const orbMat = material(gl, { color: [0.35, 0.6, 1.0], metal: 0.6, shine: 90, fresnel: [0.2, 0.4, 0.8], emissive: [0.04, 0.08, 0.2] });
+  const orb = new Mesh(gl, { geometry: sphere(gl, 0.12, 22), program: orbMat });
+  orb.position.set(1.12, 0.26, 0.1);
+  orb.setParent(prop);
+
+  let visible = true;
+  let t = 0;
+  let raf = 0;
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => (visible = e.isIntersecting)),
+    { rootMargin: "80px" },
+  );
+  io.observe(container);
+
+  const draw = () => {
+    raf = requestAnimationFrame(draw);
+    if (!visible) return;
+    t += 0.016;
+    prop.rotation.y = t * 0.35;
+    prop.rotation.x = Math.sin(t * 0.5) * 0.08;
+    core.rotation.y = t * 0.6;
+    core.rotation.x = t * 0.35;
+    orb.position.y = 0.26 + Math.sin(t * 1.2) * 0.06;
+    renderer.render({ scene, camera });
+    if (reduce) cancelAnimationFrame(raf);
+  };
+  draw();
+
+  return () => {
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    stage.dispose();
+  };
+}
+
 /* ---------- entry ---------- */
 
 export function mountProps3D() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const laptopEl = document.querySelector<HTMLElement>(".portfolio .heroart");
+  const footerEl = document.querySelector<HTMLElement>(".portfolio-footer .footerart");
   const figureEl = document.querySelector<HTMLElement>(".portfolio .aboutart");
   const mounts: HTMLElement[] = [];
   if (laptopEl) {
     laptopEl.dataset.prop3d = "laptop";
     mounts.push(laptopEl);
+  }
+  if (footerEl) {
+    footerEl.dataset.prop3d = "footer";
+    mounts.push(footerEl);
   }
   if (figureEl) {
     figureEl.dataset.prop3d = "figure";
@@ -903,6 +962,7 @@ export function mountProps3D() {
     const kind = el.dataset.prop3d;
     try {
       if (kind === "laptop") mountLaptop(el, reduce);
+      if (kind === "footer") mountFooterArt(el, reduce);
       if (kind === "figure") mountFigure(el, reduce);
       el.classList.add("prop3d-ready");
     } catch {

@@ -1667,8 +1667,8 @@ html:has(body.portfolio-page) {
     justify-self: center;
     width: 100%;
     max-width: 320px;
-    height: 132px;
-    margin: 4px 0 6px;
+    height: 150px;
+    margin: 2px 0 6px;
   }
   .portfolio .portfolio-footer .wrap > .legal {
     grid-row: 3;

@@ -793,6 +793,8 @@ html:has(body.portfolio-page) {
   margin: -17px 0 -29px;
 }
 .portfolio .portfolio-footer {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid #837ad64a;
   padding: 18px 0;
   color: #b2b5d4;
@@ -1638,5 +1640,28 @@ html:has(body.portfolio-page) {
 @media (max-width: 680px) {
   .portfolio .heroart[data-prop3d].prop3d-ready {
     margin: 2px -6px -4px;
+  }
+}
+
+.portfolio .portfolio-footer .footerart {
+  position: absolute;
+  right: 74px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 170px;
+  height: 98px;
+  pointer-events: none;
+  z-index: 0;
+}
+.portfolio .portfolio-footer .wrap {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 720px) {
+  .portfolio .portfolio-footer .footerart {
+    right: 6px;
+    width: 104px;
+    height: 68px;
+    opacity: 0.9;
   }
 }

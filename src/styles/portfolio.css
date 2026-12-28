@@ -796,7 +796,7 @@ html:has(body.portfolio-page) {
   position: relative;
   overflow: hidden;
   border-top: 1px solid #837ad64a;
-  padding: 18px 0;
+  padding: 26px 0;
   color: #b2b5d4;
   font-size: 11px;
 }
@@ -1645,11 +1645,11 @@ html:has(body.portfolio-page) {
 
 .portfolio .portfolio-footer .footerart {
   position: absolute;
-  right: 74px;
+  right: 132px;
   top: 50%;
   transform: translateY(-50%);
-  width: 170px;
-  height: 98px;
+  width: 132px;
+  height: 80px;
   pointer-events: none;
   z-index: 0;
 }
@@ -1659,9 +1659,11 @@ html:has(body.portfolio-page) {
 }
 @media (max-width: 720px) {
   .portfolio .portfolio-footer .footerart {
-    right: 6px;
-    width: 104px;
-    height: 68px;
-    opacity: 0.9;
+    right: 84px;
+    top: 6px;
+    transform: none;
+    width: 84px;
+    height: 56px;
+    opacity: 0.85;
   }
 }

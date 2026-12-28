@@ -1652,10 +1652,31 @@ html:has(body.portfolio-page) {
   margin: 0 10px 0 auto;
   pointer-events: none;
 }
-@media (max-width: 720px) {
-  .portfolio .portfolio-footer .footerart {
-    width: 84px;
-    height: 56px;
-    margin: 0 4px 0 auto;
+@media (max-width: 960px) {
+  .portfolio .portfolio-footer .wrap > .brand {
+    grid-row: 1;
+    grid-column: 1;
   }
+  .portfolio .portfolio-footer .wrap > .socials {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .portfolio .portfolio-footer .wrap > .footerart {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 320px;
+    height: 132px;
+    margin: 4px 0 6px;
+  }
+  .portfolio .portfolio-footer .wrap > .legal {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  .portfolio .portfolio-footer .wrap > p {
+    grid-row: 4;
+    grid-column: 1 / -1;
+  }
+}
 }
